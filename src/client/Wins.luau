@@ -114,13 +114,19 @@ end
 ----------------------------------------------------------------------------------------------
 -- daily gift on join
 
+local wokeAt = -math.huge
+player:GetAttributeChangedSignal("JustWoke"):Connect(function()
+	wokeAt = os.clock()
+end)
+
 function Wins.dailyGift()
 	if not player:GetAttribute("StreakReady") then
 		return
 	end
 	-- never on top of a hatch or the dream
 	local SummonReveal = require(script.Parent.SummonReveal)
-	while SummonReveal.isOpen() or player:GetAttribute("InIntro") do
+	-- (and not in the first seconds after waking from the dream: let them see their Tamer)
+	while SummonReveal.isOpen() or player:GetAttribute("InIntro") or os.clock() - wokeAt < 10 do
 		task.wait(1)
 	end
 	-- no drop shadow: it's a sibling frame that the pop-in scale and Destroy would leave behind

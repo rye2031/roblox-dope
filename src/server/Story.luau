@@ -132,6 +132,35 @@ function Story.check(player: Player)
 	end
 end
 
+-- After the dream (2026-11-28, owner: "land straight on the first quest"): the opening steps
+-- (meet Mira, hatch an egg, have 3 monsters) are already covered by the dream, so they finish
+-- quietly, rewards paid with no "step done" toasts, and the journey opens on the portal.
+local DREAM_STEPS = { meet = true, first_summon = true, team = true }
+function Story.skipIntro(player: Player)
+	local p = PlayerData.get(player)
+	if not p then
+		return
+	end
+	for _ = 1, 3 do
+		local s = stepOf(p)
+		if not (s and DREAM_STEPS[s.id]) then
+			break
+		end
+		if s.kind ~= "talk" and not stateDone(player, p, s) then
+			break
+		end
+		require(script.Parent.Pass).add(player, "story")
+		local r = s.reward or {}
+		p.coins += r.coins or 0
+		p.scrolls.Regular += r.scrolls or 0
+		p.scrolls.Legendary += r.legendary or 0
+		p.story.i += 1
+		p.story.n = 0
+	end
+	PlayerData.push(player)
+	PlayerData.saveSoon(player)
+end
+
 -- Something happened. data: { region = string?, n = number? }
 function Story.event(player: Player, kind: string, data: { [string]: any }?)
 	local p = PlayerData.get(player)

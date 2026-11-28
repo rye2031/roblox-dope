@@ -348,6 +348,12 @@ function Journey.start()
 				end
 			end
 		end
+		-- the dream shows only the dream: no quest strip or waypoint until they wake
+		local dreaming = player:GetAttribute("InIntro") == true
+		tracker.Visible = not dreaming
+		if dreaming then
+			goal = nil
+		end
 		if not goal or not hrp then
 			markerGui.Enabled = false
 			ring.Transparency = 1
@@ -380,6 +386,7 @@ function Journey.start()
 	-- fast travel button next to a lit campfire
 	task.spawn(function()
 		local fires: { BasePart } = {}
+		local signs: { [string]: BillboardGui } = {} -- campfire region -> its floating sign
 		local scanned = 0
 		while true do
 			task.wait(0.5)
@@ -390,6 +397,8 @@ function Journey.start()
 				for _, d in (world and world:GetDescendants() or {}) do
 					if d:IsA("SpawnLocation") and d:GetAttribute("Campfire") then
 						table.insert(fires, d)
+					elseif d:IsA("BillboardGui") and d.Parent and d.Parent.Name:sub(1, 11) == "Label_Camp_" then
+						signs[d.Parent.Name:sub(12)] = d
 					end
 				end
 			end
@@ -398,9 +407,15 @@ function Journey.start()
 			local near = false
 			if hrp and Ui.profile then
 				for _, d in fires do
-					if (d.Position - hrp.Position).Magnitude < 14 then
+					local dist = (d.Position - hrp.Position).Magnitude
+					if dist < 14 then
 						near = true
-						break
+					end
+					-- the big CAMPFIRE sign is for finding one from afar: standing at the fire
+					-- (spawning or respawning there) it would fill the screen over your Tamer
+					local sign = signs[d:GetAttribute("Campfire")]
+					if sign then
+						sign.Enabled = dist > 18
 					end
 				end
 			end

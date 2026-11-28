@@ -351,6 +351,17 @@ local TOAST_COLORS = { info = C.Sky, warn = C.Peach, alert = C.Coral, good = C.M
 local TOAST_GLYPH = { info = "i", warn = "!", alert = "!", good = "✓" }
 local toastN = 0
 function Ui.toast(msg: string, kind: string?)
+	-- the dream shows only the dream: anything said meanwhile (unlocks, quests) waits until they wake
+	if player:GetAttribute("InIntro") then
+		task.spawn(function()
+			while player:GetAttribute("InIntro") do
+				task.wait(0.5)
+			end
+			task.wait(3)
+			Ui.toast(msg, kind)
+		end)
+		return
+	end
 	-- phones keep only the two newest toasts on screen
 	if Ui.mobile then
 		local list = {}

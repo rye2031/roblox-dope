@@ -1,8 +1,10 @@
 -- The dream intro (2026-11-27, owner: "like old-school Mystery Dungeon, the player is having a
 -- dream", and start the team off right away). A brand-new Tamer wakes on a cloud island far
--- from the map: a few gentle questions pick their starter element, their three starter eggs
--- hatch (1 Legendary in that element + 2 Regular), and a weak shadow monster teaches them to
--- fight. Then they wake up in Haven next to Mira. Always skippable; never shown twice.
+-- from the map: a few gentle questions pick their starter element, their starter eggs hatch
+-- (1 Legendary in that element, then a Hatch-10 of Regular eggs), and a weak shadow monster
+-- teaches them to fight. Then they wake up in Haven on the first real quest (the portal).
+-- Skip fast-forwards to the hatch (owner 2026-11-28: nobody should miss their first monsters),
+-- then wakes them. Never shown twice.
 --
 -- Client: Intro.luau. Remote "Intro": "begin" | "answer" el | "hatch" | "fight" | "done" | "skip".
 local Players = game:GetService("Players")
@@ -14,6 +16,8 @@ local World = require(script.Parent.World)
 local Intro = {}
 local Combat, Summon, remotes
 local ISLAND = Vector3.new(-3000, 160, -3000)
+local WAKE = Vector3.new(-6, 6, 4)
+local WAKE_LOOK = Vector3.new(0.25, 0, 1).Unit
 local runs: { [Player]: { el: string?, hatched: boolean, camp: any?, fought: boolean } } = {}
 
 local function eligible(p): boolean
@@ -63,7 +67,7 @@ local function hrpOf(pl: Player): BasePart?
 	return pl.Character and pl.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
-local function moveTo(pl: Player, pos: Vector3, look: Vector3)
+local function moveTo(pl: Player, pos: Vector3, look: Vector3, teamAt: Vector3?)
 	local hrp = hrpOf(pl)
 	if hrp then
 		pcall(function()
@@ -71,7 +75,7 @@ local function moveTo(pl: Player, pos: Vector3, look: Vector3)
 		end)
 		hrp.AssemblyLinearVelocity = Vector3.zero
 		hrp.CFrame = CFrame.lookAt(pos, pos + look)
-		Combat.warpTeam(pl, pos - Vector3.new(0, 3, 0))
+		Combat.warpTeam(pl, (teamAt or pos) - Vector3.new(0, 3, 0))
 	end
 end
 
@@ -83,14 +87,21 @@ local function finish(pl: Player)
 	end
 	runs[pl] = nil
 	if p then
+		-- the dream covered the opening steps: open the journey on the first real quest
+		if (p.opened or 0) > 0 then
+			require(script.Parent.Story).skipIntro(pl)
+		end
 		p.tutorial.dream = true
 		p.tutorial.intro = true -- the old How-to-play card isn't needed after the dream
 		PlayerData.push(pl)
 		PlayerData.saveSoon(pl)
 	end
 	pl:SetAttribute("InIntro", nil)
-	local spawn = World.Points.Spawn
-	moveTo(pl, Vector3.new(spawn.X + 6, 6, spawn.Z + 8), Vector3.new(1, 0, -1))
+	-- wake beside the plaza facing the north arch (the first quest), with the campfire and its
+	-- big sign behind the camera rather than between it and the player
+	-- (the team waits a few steps ahead, not between the camera and the player)
+	moveTo(pl, WAKE, WAKE_LOOK, WAKE + WAKE_LOOK * 11)
+	pl:SetAttribute("JustWoke", os.clock())
 end
 
 function Intro.handle(pl: Player, action: any, a: any)

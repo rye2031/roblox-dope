@@ -142,6 +142,8 @@ if game:GetService("RunService"):IsStudio() then
 				Intro.pick(b)
 			elseif a == "next" then
 				Intro.next()
+			elseif a == "skip" then
+				Intro.skip()
 			end
 			return Intro.state()
 		elseif cmd == "wins" then

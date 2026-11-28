@@ -123,6 +123,12 @@ showNext = function()
 		return
 	end
 	local id = table.remove(queue, 1)
+	-- the dream already welcomed them and opens the journey on the first quest
+	local prof = Ui.profile
+	if id == "welcome" and prof and prof.tutorial and prof.tutorial.dream and not forced[id] then
+		showNext()
+		return
+	end
 	if seen(id) and not forced[id] then
 		showNext()
 		return
@@ -205,6 +211,7 @@ function Tips.start()
 	-- with a pile of tips about things they already know)
 	local first = true
 	local hadL20, hadAuto = false, false
+	local dreamKills = 0
 	Ui.onProfile(function(p)
 		local l20 = false
 		for _, m in p.monsters or {} do
@@ -213,7 +220,7 @@ function Tips.start()
 				break
 			end
 		end
-		local auto = p.kills >= 1
+		local auto = p.kills > dreamKills
 		if first then
 			first = false
 			hadL20, hadAuto = l20, auto
@@ -221,6 +228,12 @@ function Tips.start()
 			if (p.story and p.story.i or 1) <= 2 then
 				task.delay(4, Tips.show, "welcome")
 			end
+			return
+		end
+		-- (the dream's shadow kill doesn't count: the Auto-Hunt tip waits for their first real one)
+		if player:GetAttribute("InIntro") then
+			dreamKills = p.kills
+			hadL20, hadAuto = l20, false
 			return
 		end
 		if l20 and not hadL20 then
@@ -232,7 +245,9 @@ function Tips.start()
 		hadL20, hadAuto = l20, auto
 	end)
 	player:GetAttributeChangedSignal("InCombat"):Connect(function()
-		if player:GetAttribute("InCombat") then
+		-- (not the dream's shadow fight: it has its own hint, and a queued tip would pop up the
+		-- moment they wake in Haven)
+		if player:GetAttribute("InCombat") and not player:GetAttribute("InIntro") then
 			Tips.show("combat")
 		end
 	end)
