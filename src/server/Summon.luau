@@ -1,5 +1,6 @@
 -- Summoning scrolls: the only way to get monsters.
---   Regular:   1★ 40, 2★ 34.4, 3★ 20, 4★ 4.3, 4★ Light/Dark 0.2, 5★ 1, 5★ Light/Dark 0.1 (%).
+--   Common:    1★ 60, 2★ 40 (%). The everyday egg: wild drops and daily quests, training food.
+--   Regular:   3★ 84.9, 4★ 13.5, 4★ Light/Dark 0.5, 5★ 1, 5★ Light/Dark 0.1 (%).
 --   Legendary: 4★ 87, 4★ Light/Dark 2, 5★ 10, 5★ Light/Dark 1 (%).
 --   4/5-star results are Fire/Water/Wind unless they're the Light/Dark roll; 1-3 star results
 --   roll their element: Fire/Water/Wind 33 each, Light 0.5, Dark 0.5.
@@ -148,7 +149,7 @@ end
 -- results is one result for count 1, or a list for a multi-open.
 function Summon.openMany(player: Player, kind: any, count: any)
 	local p = PlayerData.get(player)
-	if not p or (kind ~= "Regular" and kind ~= "Legendary" and kind ~= "Eclipse") then
+	if not p or (kind ~= "Regular" and kind ~= "Legendary" and kind ~= "Eclipse" and kind ~= "Common") then
 		return false, "Unknown egg"
 	end
 	local n = (count == SC.MultiOpen and kind ~= "Eclipse") and SC.MultiOpen or 1

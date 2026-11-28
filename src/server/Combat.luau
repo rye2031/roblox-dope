@@ -392,9 +392,17 @@ local function rewardKill(u)
 						p.scrolls.Regular += 2
 						drops.scroll = "Regular"
 					end
-				elseif rng:NextNumber() < scrollChance then
-					p.scrolls.Regular += 1
-					drops.scroll = "Regular"
+				else
+					if rng:NextNumber() < scrollChance then
+						p.scrolls.Regular += 1
+						drops.scroll = "Regular"
+					end
+					-- Common Eggs (1-2★, training food): elites always, others often
+					local nCommon = u.elite and R.EliteCommonEggs or (rng:NextNumber() < R.CommonEggChance * am and 1 or 0)
+					if nCommon > 0 then
+						p.scrolls.Common = (p.scrolls.Common or 0) + nCommon
+						drops.common = nCommon
+					end
 				end
 				local sealKind = legend and "legend" or u.boss and "boss" or u.elite and "elite" or "common"
 				local dropKind = champion and "champion" or sealKind

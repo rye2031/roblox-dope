@@ -44,7 +44,11 @@ Config.Tuning = {
 		-- Percent chances (owner, 2026-11-27). Stars[4]/[5] are 4/5-stars in Fire/Water/Wind;
 		-- FourLD/FiveLD are 4/5-star Light or Dark (always rarer than the same star in a regular
 		-- element). 1-3 star results roll their element from Elements below.
-		Regular = { Stars = { 40, 34.4, 20, 4.3, 1 }, FourLD = 0.2, FiveLD = 0.1 },
+		-- Egg rework (owner 2026-11-28): Regular Eggs hatch only 3-5 stars (5★ odds unchanged,
+		-- 4★ raised); the new Common Egg hatches only 1-2 stars, the easy training food, and is
+		-- what wild monsters and daily quests mostly give.
+		Regular = { Stars = { 0, 0, 84.9, 13.5, 1 }, FourLD = 0.5, FiveLD = 0.1 },
+		Common = { Stars = { 60, 40, 0, 0, 0 }, FourLD = 0, FiveLD = 0 },
 		Legendary = { Stars = { 0, 0, 0, 87, 10 }, FourLD = 2, FiveLD = 1 },
 		-- The one Eclipse Scroll: earned once, for finishing the whole story. Always a 5-star,
 		-- always Light or Dark (species random). The only free 5-star Light/Dark in the game.
@@ -53,7 +57,7 @@ Config.Tuning = {
 		FiveElements = { Fire = 1, Water = 1, Wind = 1 }, -- a Stars[4] or Stars[5] result
 		PityFourStar = 50, -- Regular scrolls without a 4-star+ before one is guaranteed (4-star or Fire/Water/Wind 5-star)
 		PityLightDark = 200, -- scrolls without Light/Dark before a 1-3 star Light/Dark is guaranteed (never a 4 or 5-star)
-		Start = { Regular = 10, Legendary = 1 }, -- hatched in the dream intro (owner: 1 Legendary, then a Hatch-10 of Regular)
+		Start = { Regular = 10, Legendary = 1, Common = 0 }, -- hatched in the dream intro (owner: 1 Legendary, then a Hatch-10 of Regular)
 		MultiOpen = 10, -- scrolls opened by the "Hatch 10" button -- a new Tamer's first scrolls
 	},
 
@@ -140,7 +144,7 @@ Config.Tuning = {
 	Quests = {
 		Rewards = { 60, 120, 220 },
 		AllBonus = 150,
-		ScrollRewards = { 1, 1, 2 }, -- Regular scrolls per quest tier
+		ScrollRewards = { 3, 4, 6 }, -- Common Eggs per quest tier (the all-done bonus stays Regular)
 		AllBonusScrolls = 2,
 		Pool = {
 			{ Id = "Defeat", Icon = "⚔", Text = "Defeat %d wild monsters", Targets = { 10, 20, 35 } },
@@ -162,8 +166,10 @@ Config.Tuning = {
 			return math.floor(6 + 2.2 * l)
 		end,
 		EssenceChance = 0.35, -- chance to get Essence of the monster's element
-		RegularScrollChance = 0.06,
-		EliteScrollChance = 0.4,
+		RegularScrollChance = 0.02, -- a Regular Egg from a wild monster (rare)
+		EliteScrollChance = 0.25,
+		CommonEggChance = 0.25, -- a Common Egg from a wild monster
+		EliteCommonEggs = 2, -- an elite always drops this many Common Eggs
 		BossScrolls = 3,
 	},
 }

@@ -349,8 +349,9 @@ local function single(res, h: Handlers)
 	-- It drops in, wobbles harder and harder while cracks spread over the shell, then bursts
 	-- into shell pieces and the monster's card (owner, 2026-11-27).
 	local tease = res.stars == 5 and RARITY[4] or rc
-	local EGGS = { Regular = "EggRegular", Legendary = "EggLegendary", Eclipse = "EggEclipse" }
-	local SHELL = { Regular = Color3.fromRGB(240, 246, 250), Legendary = Color3.fromRGB(255, 186, 70), Eclipse = Color3.fromRGB(140, 104, 214) }
+	-- (a Common Egg is the Regular egg tinted mint: the ViewportFrame's ImageColor3 below)
+	local EGGS = { Regular = "EggRegular", Legendary = "EggLegendary", Eclipse = "EggEclipse", Common = "EggRegular" }
+	local SHELL = { Regular = Color3.fromRGB(240, 246, 250), Legendary = Color3.fromRGB(255, 186, 70), Eclipse = Color3.fromRGB(140, 104, 214), Common = Color3.fromRGB(170, 236, 196) }
 	local eggKind = EGGS[res.kind] and res.kind or "Regular"
 	local meshName = EGGS[eggKind]
 	-- the egg is drawn inside the reveal screen (a ViewportFrame), so it sits above the HUD and
@@ -361,6 +362,9 @@ local function single(res, h: Handlers)
 	vcam.CFrame = CFrame.lookAt(Vector3.new(0, 0.3, 11), Vector3.new(0, 0.1, 0))
 	vcam.Parent = scroll
 	scroll.CurrentCamera = vcam
+	if eggKind == "Common" then
+		scroll.ImageColor3 = Color3.fromRGB(170, 236, 196)
+	end
 	local world = Instance.new("WorldModel")
 	world.Parent = scroll
 	local egg: BasePart? = nil

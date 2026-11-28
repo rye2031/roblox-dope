@@ -40,4 +40,10 @@ return {
 	Seraphawk = { Model = 109843857875737, Mesh = "rbxassetid://119383404609775", Texture = "rbxassetid://116228795854316", Height = 1.347 },
 	Solmora = { Model = 87151112278693, Mesh = "rbxassetid://132530997364598", Texture = "rbxassetid://88631803002861", Height = 1.245 },
 	Umbracat = { Model = 119375259219080, Mesh = "rbxassetid://115472559010424", Texture = "rbxassetid://108175793105015", Height = 1.468 },
+	BastionGolem = { Model = 75349107327095, Mesh = "rbxassetid://123448860942085", Texture = "rbxassetid://137044592809231", Height = 1.903 },
+	Bellowhale = { Model = 110902960525688, Mesh = "rbxassetid://113843504869778", Texture = "rbxassetid://129297243051162", Height = 1.605 },
+	Cannonella = { Model = 103911839432969, Mesh = "rbxassetid://95746848131825", Texture = "rbxassetid://109652769767311", Height = 1.902 },
+	Mossnail = { Model = 78581323947730, Mesh = "rbxassetid://120763533781896", Texture = "rbxassetid://107071006026384", Height = 1.900 },
+	Quillpip = { Model = 126219597921927, Mesh = "rbxassetid://118555192748785", Texture = "rbxassetid://111842853364572", Height = 1.498 },
+	Stormkit = { Model = 97089636765621, Mesh = "rbxassetid://138282159639292", Texture = "rbxassetid://77381162459026", Height = 1.671 },
 }

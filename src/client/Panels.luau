@@ -636,10 +636,13 @@ renderShrine = function()
 	end
 	clear(shrineBody)
 	shrineSub.Text = string.format("1-3★: Fire, Water, Wind 33%% each · Light and Dark %s%% each. 4★ and 5★ are Fire/Water/Wind unless it's their Light/Dark roll", tostring(T.Scrolls.Elements.Light))
-	for i, kind in { "Regular", "Legendary" } do
-		local accent = kind == "Regular" and C.Sky or C.Sun
+	-- Regular 3-5★, Legendary 4-5★, Common 1-2★ (training food)
+	local EGG_ROW = { Regular = { C.Sky, "🥚" }, Legendary = { C.Sun, "🌟" }, Common = { C.Mint, "🐣" } }
+	for i, kind in { "Regular", "Legendary", "Common" } do
+		local accent, icon = EGG_ROW[kind][1], EGG_ROW[kind][2]
 		local have = p.scrolls[kind] or 0
-		local r = Ui.row(shrineBody, i, accent, kind == "Regular" and "🥚" or "🌟", kind .. " Egg  ×" .. have, oddsText(kind))
+		local blurb = oddsText(kind) .. (kind == "Common" and "  ·  great for training" or "")
+		local r = Ui.row(shrineBody, i, accent, icon, kind .. " Egg  ×" .. have, blurb)
 		r.row.Size = UDim2.new(1, 0, 0, px(84))
 		local multiN = T.Scrolls.MultiOpen
 		Ui.setBuy(r.buy, have > 0 and "Hatch 1" or "None left", have > 0 and "afford" or "poor", accent)
@@ -665,7 +668,7 @@ renderShrine = function()
 		local have = p.scrolls.Eclipse or 0
 		local used = p.tutorial and p.tutorial.eclipseScroll and have == 0
 		local blurb = have > 0 and "Guaranteed 5★, Light or Dark. There's only ever one." or used and "You've hatched your one Eclipse Egg." or "Finish Tamer's Journey to earn it. There's only ever one."
-		local r = Ui.row(shrineBody, 3, C.Lilac, "🌑", "Eclipse Egg  ×" .. have, blurb)
+		local r = Ui.row(shrineBody, 4, C.Lilac, "🌑", "Eclipse Egg  ×" .. have, blurb)
 		r.row.Size = UDim2.new(1, 0, 0, px(84))
 		Ui.setBuy(r.buy, have > 0 and "Hatch" or used and "Hatched" or "Locked", have > 0 and "afford" or "poor", C.Lilac)
 		r.buy.Activated:Connect(function()
@@ -678,8 +681,8 @@ renderShrine = function()
 	do
 		local SE = Config.Sealed
 		local sealed = p.sealed or { bag = {}, slots = {} }
-		Ui.section(shrineBody, 4, "MYSTERY NESTS  ·  warm them here, then collect the eggs")
-		local slotRow = new("Frame", { LayoutOrder = 5, Size = UDim2.new(1, 0, 0, px(86)), BackgroundTransparency = 1, ZIndex = 12, Parent = shrineBody }, {
+		Ui.section(shrineBody, 5, "MYSTERY NESTS  ·  warm them here, then collect the eggs")
+		local slotRow = new("Frame", { LayoutOrder = 6, Size = UDim2.new(1, 0, 0, px(86)), BackgroundTransparency = 1, ZIndex = 12, Parent = shrineBody }, {
 			new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }),
 		})
 		local now = os.time()
@@ -711,7 +714,7 @@ renderShrine = function()
 				end
 			end
 		end
-		local bag = new("Frame", { LayoutOrder = 6, Size = UDim2.new(1, 0, 0, px(44)), BackgroundTransparency = 1, ZIndex = 12, Parent = shrineBody }, {
+		local bag = new("Frame", { LayoutOrder = 7, Size = UDim2.new(1, 0, 0, px(44)), BackgroundTransparency = 1, ZIndex = 12, Parent = shrineBody }, {
 			new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8), VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }),
 		})
 		local any = false
@@ -730,12 +733,12 @@ renderShrine = function()
 			label(bag, { LayoutOrder = 1, Size = UDim2.new(1, 0, 1, 0), Text = "No mystery nests. Elites, bosses and Wandering Legends drop them.", TextColor3 = C.Sub, TextSize = px(14) }, "Bold")
 		end
 	end
-	Ui.section(shrineBody, 7, "PITY")
+	Ui.section(shrineBody, 8, "PITY")
 	local four = T.Scrolls.PityFourStar - (p.pity.four or 0)
 	local ld = T.Scrolls.PityLightDark - (p.pity.ld or 0)
-	label(shrineBody, { LayoutOrder = 8, Size = UDim2.new(1, 0, 0, px(40)), Text = string.format("A 4★ or better is guaranteed within %d Regular Eggs.\nA 1-3★ Light or Dark monster is guaranteed within %d eggs.", four, ld), TextColor3 = C.Sub, TextSize = px(14), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top }, "Bold")
-	Ui.section(shrineBody, 9, "WHERE EGGS COME FROM")
-	label(shrineBody, { LayoutOrder = 10, Size = UDim2.new(1, 0, 0, px(40)), Text = "Wild monsters sometimes drop Regular Eggs (elites often). Bosses always drop 3, sometimes a Legendary. Every daily quest gives Regular Eggs, and so does your login streak.", TextColor3 = C.Sub, TextSize = px(14), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top }, "Bold")
+	label(shrineBody, { LayoutOrder = 9, Size = UDim2.new(1, 0, 0, px(40)), Text = string.format("A 4★ or better is guaranteed within %d Regular Eggs.\nA 1-3★ Light or Dark monster is guaranteed within %d eggs.", four, ld), TextColor3 = C.Sub, TextSize = px(14), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top }, "Bold")
+	Ui.section(shrineBody, 10, "WHERE EGGS COME FROM")
+	label(shrineBody, { LayoutOrder = 11, Size = UDim2.new(1, 0, 0, px(56)), Text = "Wild monsters often drop Common Eggs (elites always drop 2) and now and then a Regular Egg. Daily quests give Common Eggs. Bosses always drop 3 Regular Eggs, sometimes a Legendary; the story, the all-quests bonus and your login streak give Regular Eggs too.", TextColor3 = C.Sub, TextSize = px(14), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top }, "Bold")
 end
 Ui.onOpen.Shrine = renderShrine
 
@@ -967,8 +970,11 @@ local function renderPreview()
 		return LD and w * SC.Elements.Light / 100 or w
 	end
 	local nSame = #Monsters.byStars(sp.Stars)
-	local reg, leg = oddsFor("Regular"), oddsFor("Legendary")
+	local reg, leg, com = oddsFor("Regular"), oddsFor("Legendary"), oddsFor("Common")
 	local how = {}
+	if com > 0 then
+		table.insert(how, string.format("Common Egg: %s%% for a %d★%s, 1 of %d", (com % 1 == 0) and tostring(com) or string.format("%.2f", com), sp.Stars, LD and (" " .. prevEl) or "", nSame))
+	end
 	if reg > 0 then
 		table.insert(how, string.format("Regular Egg: %s%% for a %d★%s, 1 of %d", (reg % 1 == 0) and tostring(reg) or string.format("%.2f", reg), sp.Stars, LD and (" " .. prevEl) or "", nSame))
 	end
@@ -1038,7 +1044,7 @@ Ui.onOpen.Quests = function()
 	local all = #p.daily.quests > 0
 	for i, q in p.daily.quests do
 		local def = Config.questDef(q.k)
-		local r = Ui.row(questBody, 2 + i, C.Sky, def and def.Icon or "•", Config.questText(q.k, q.n), string.format("%d / %d  ·  %s coins + %d 🥚", math.min(q.p, q.n), q.n, Ui.fmt(Config.questReward(p, q.t)), Config.questScrolls(q.t)))
+		local r = Ui.row(questBody, 2 + i, C.Sky, def and def.Icon or "•", Config.questText(q.k, q.n), string.format("%d / %d  ·  %s coins + %d 🐣", math.min(q.p, q.n), q.n, Ui.fmt(Config.questReward(p, q.t)), Config.questScrolls(q.t)))
 		local done = q.p >= q.n
 		if not q.c then
 			all = false

@@ -75,8 +75,21 @@ species("Umbracat", "Umbracat", 4, "Speed", "melee", 5.0, { Name = "Crescent Swi
 species("Seraphawk", "Seraphawk", 4, "Attacker", "ranged", 5.6, { Name = "Halo Dive", Mult = 0.55, Hits = 2 }, "Two halos, one very sharp stare.", { Core = true })
 species("Solmora", "Solmora", 5, "Tank", "melee", 7.4, { Name = "Sun-and-Moon Shell", Mult = 1.15 }, "Carries the day on one side of its shell and the night on the other.", { Core = true })
 
+-- wave 6 (2026-11-28): first made for the 3★/4★ pool, but the owner felt they read as 2★, so
+-- they joined the Common Egg pool (2★ Attacker, Tank and Support)
+species("Quillpip", "Quillpip", 2, "Attacker", "ranged", 3.0, { Name = "Quill Volley", Mult = 0.5, Hits = 2 }, "Its quills grow back by morning, a little pointier.")
+species("Mossnail", "Mossnail", 2, "Tank", "melee", 3.2, { Name = "Shell Spin", Mult = 1.0 }, "Slow, steady, and always in bloom.")
+species("Bellowhale", "Bellowhale", 2, "Support", "ranged", 3.6, { Name = "Bell Song", Mult = 1.0 }, "Its tail bell rings softly before it rains.", { Hover = 1.6 })
+
+-- wave 7 (2026-11-28, owner: "make the monsters stronger looking"): a 4★ mini ninja, a 3★ golem
+-- and a 3★ cannon girl for the Regular Egg pool
+species("Stormkit", "Stormkit", 4, "Speed", "melee", 4.4, { Name = "Storm Star", Mult = 0.65, Hits = 2 }, "Small, silent, and gone before the thunder.", { Core = true })
+species("BastionGolem", "Boulderguard", 3, "Tank", "melee", 4.8, { Name = "Boulder Smash", Mult = 1.0 }, "Its rune cracks glow brighter the harder it's hit.", { Core = true })
+species("Cannonella", "Cannonella", 3, "Attacker", "ranged", 4.2, { Name = "Cannon Blast", Mult = 1.1 }, "Never goes anywhere without her favourite cannon.", { Core = true })
+
 Monsters.Species = S
 
+-- Every species, rarest first (owner 2026-11-28: the Index shows 5★ at the top, 1★ last).
 function Monsters.ordered()
 	local list = {}
 	for _, sp in S do
@@ -84,7 +97,7 @@ function Monsters.ordered()
 	end
 	table.sort(list, function(a, b)
 		if a.Stars ~= b.Stars then
-			return a.Stars < b.Stars
+			return a.Stars > b.Stars
 		end
 		return a.Name < b.Name
 	end)

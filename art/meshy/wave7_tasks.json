@@ -1,0 +1,59 @@
+[
+  {
+    "name": "stormkit",
+    "kind": "text-to-image",
+    "task_id": "01a223b1-1a59-7127-b86a-07754e8f5d7e",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/stormkit.png"
+    ]
+  },
+  {
+    "name": "bastiongolem",
+    "kind": "text-to-image",
+    "task_id": "01a223b1-1ffc-7072-8c3b-d70da73b1052",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/bastiongolem.png"
+    ]
+  },
+  {
+    "name": "cannonella",
+    "kind": "text-to-image",
+    "task_id": "01a223b1-2448-7204-a242-60a27fdbefe6",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/cannonella.png"
+    ]
+  },
+  {
+    "name": "stormkit",
+    "kind": "image-to-3d",
+    "task_id": "01a223b1-73ee-7442-a826-05ce4b9a74e9",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/stormkit/model.glb",
+      "art/meshy/models/stormkit/thumb.png"
+    ]
+  },
+  {
+    "name": "bastiongolem",
+    "kind": "image-to-3d",
+    "task_id": "01a223b1-799e-751b-8148-129ea910affe",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/bastiongolem/model.glb",
+      "art/meshy/models/bastiongolem/thumb.png"
+    ]
+  },
+  {
+    "name": "cannonella",
+    "kind": "image-to-3d",
+    "task_id": "01a223b1-7e51-72b3-8a6e-0ae69dbacc3c",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/cannonella/model.glb",
+      "art/meshy/models/cannonella/thumb.png"
+    ]
+  }
+]

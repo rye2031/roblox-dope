@@ -28,7 +28,10 @@ PAL = {  # base, dark, light
     'Wind': ((70, 200, 140), (16, 90, 56), (200, 248, 200)),
     'Light': ((255, 196, 56), (150, 96, 16), (255, 248, 210)),
     'Dark': ((150, 104, 230), (34, 16, 66), (206, 172, 250)),
-    'Gear': ((255, 150, 110), (110, 50, 34), (255, 224, 190)),
+    # 2026-11-28 (owner): basic weapon attacks are a neutral slate, weapon specials a magenta that
+    # no element uses (the attack button used to match Fire's orange)
+    'Gear': ((150, 162, 184), (44, 52, 70), (228, 234, 244)),
+    'Special': ((236, 96, 176), (110, 24, 80), (255, 214, 238)),
     'Move': ((110, 190, 255), (24, 70, 140), (210, 238, 255)),
 }
 CREAM = (255, 251, 238)
@@ -491,10 +494,10 @@ ICONS = {
     'Hammer': ('Gear', m_hammer),
     'Staff': ('Gear', m_staff),
     'Bow': ('Gear', m_bow),
-    'Spin Slash': ('Gear', lambda ic: (ic.shape(arc(0.5, 0.5, 0.27, 0.06, -math.pi * 0.9, math.pi * 0.6), ic.accent()), m_sword(ic, 0.5, 0.5, 0.26))),
-    'Healing Pulse': ('Gear', lambda ic: (ic.shape(ring(0.5, 0.5, 0.25, 0.3), ic.accent(), 2), m_plus(ic, 0.5, 0.5, 0.13))),
-    'Ground Slam': ('Gear', lambda ic: m_burst(ic, lambda i: m_hammer(i, 0))),
-    'Volley': ('Gear', lambda ic: [(ic.shape(capsule(x, 0.28, x, 0.66, 0.03), None, 2), ic.shape(poly([(x, 0.78), (x - 0.06, 0.64), (x + 0.06, 0.64)]), None, 2)) for x in (0.36, 0.5, 0.64)]),
+    'Spin Slash': ('Special', lambda ic: (ic.shape(arc(0.5, 0.5, 0.27, 0.06, -math.pi * 0.9, math.pi * 0.6), ic.accent()), m_sword(ic, 0.5, 0.5, 0.26))),
+    'Healing Pulse': ('Special', lambda ic: (ic.shape(ring(0.5, 0.5, 0.25, 0.3), ic.accent(), 2), m_plus(ic, 0.5, 0.5, 0.13))),
+    'Ground Slam': ('Special', lambda ic: m_burst(ic, lambda i: m_hammer(i, 0))),
+    'Volley': ('Special', lambda ic: [(ic.shape(capsule(x, 0.28, x, 0.66, 0.03), None, 2), ic.shape(poly([(x, 0.78), (x - 0.06, 0.64), (x + 0.06, 0.64)]), None, 2)) for x in (0.36, 0.5, 0.64)]),
     'Dodge': ('Move', m_swoosh),
 }
 

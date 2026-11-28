@@ -392,6 +392,7 @@ if game:GetService("RunService"):IsStudio() then
 		elseif cmd == "scrolls" then
 			p.scrolls.Regular += a or 0
 			p.scrolls.Legendary += b or 0
+			p.scrolls.Common = (p.scrolls.Common or 0) + (c or 0)
 			PlayerData.push(player)
 			return "ok"
 		elseif cmd == "coins" then

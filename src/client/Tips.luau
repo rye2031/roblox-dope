@@ -66,6 +66,13 @@ local forced: { [string]: boolean } = {}
 -- menu's first-time tip shows over that menu.
 local LIFE = 20
 local gui = new("ScreenGui", { Name = "WildTips", DisplayOrder = 55, ResetOnSpawn = false, IgnoreGuiInset = false, Parent = player:WaitForChild("PlayerGui") })
+-- a tip steps aside while a menu is open (it drew over the menu; its timer keeps running)
+game:GetService("RunService").Heartbeat:Connect(function()
+	local open = Ui.anyOpen()
+	if gui.Enabled == open then
+		gui.Enabled = not open
+	end
+end)
 local layer = Ui.hudLayer(gui) -- (phone preview: draws inside the phone frame)
 local card = new("TextButton", { Name = "Tip", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 8, 1, -60), Size = UDim2.fromOffset(260, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = Color3.fromRGB(16, 20, 30), BackgroundTransparency = 0.3, AutoButtonColor = false, Text = "", Visible = false, ZIndex = 5, Parent = layer }, {
 	new("UICorner", { CornerRadius = UDim.new(0, 12) }),

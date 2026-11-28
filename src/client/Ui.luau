@@ -44,6 +44,27 @@ local INSET = 58 -- Roblox's top bar on phones
 -- landscape); the preview draws the notch on the left
 local NOTCH = 47
 
+-- Roblox's touch controls (jump button, thumbstick) live in their own ScreenGui, TouchGui, which
+-- drew above our menus (owner 2026-11-28: "the jump button appears above menus"). Put it under
+-- every screen of ours, like the other buttons; nothing of ours covers the jump corner.
+do
+	local pg = player:WaitForChild("PlayerGui")
+	local function sink(g: Instance)
+		if g.Name == "TouchGui" and g:IsA("ScreenGui") then
+			g.DisplayOrder = -5
+			g:GetPropertyChangedSignal("DisplayOrder"):Connect(function()
+				if g.DisplayOrder ~= -5 then
+					g.DisplayOrder = -5
+				end
+			end)
+		end
+	end
+	for _, g in pg:GetChildren() do
+		sink(g)
+	end
+	pg.ChildAdded:Connect(sink)
+end
+
 -- Preview roots follow the window: the viewport is still resizing for a while after join.
 local previewRoots: { { root: Frame, inset: boolean, scale: UIScale } } = {}
 local previewBars: { Frame } = {}
@@ -257,13 +278,16 @@ if Ui.preview then
 	new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Parent = hole }, { new("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 2 }) })
 	local over = new("ScreenGui", { Name = "PhoneGhosts", DisplayOrder = 200, IgnoreGuiInset = true, Parent = player:WaitForChild("PlayerGui") })
 	local g = Ui.layer(over, true)
-	local function ghost(pos: UDim2, size: Vector2, round: boolean, label: string)
-		local f = new("Frame", { Position = pos, Size = UDim2.fromOffset(size.X, size.Y), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.55, Parent = g }, round and { new("UICorner", { CornerRadius = UDim.new(0.5, 0) }) } or {})
+	-- the jump/joystick ghosts sit under our screens, like Roblox's real TouchGui (see above)
+	local under = new("ScreenGui", { Name = "PhoneTouchGhosts", DisplayOrder = -5, IgnoreGuiInset = true, Parent = player:WaitForChild("PlayerGui") })
+	local gu = Ui.layer(under, true)
+	local function ghost(pos: UDim2, size: Vector2, round: boolean, label: string, low: boolean?)
+		local f = new("Frame", { Position = pos, Size = UDim2.fromOffset(size.X, size.Y), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.55, Parent = low and gu or g }, round and { new("UICorner", { CornerRadius = UDim.new(0.5, 0) }) } or {})
 		new("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = label, TextColor3 = Color3.new(1, 1, 1), TextSize = 12, Font = Enum.Font.GothamBold, Parent = f })
 	end
 	ghost(UDim2.fromOffset(NOTCH, 0), Vector2.new(310, INSET), false, "Roblox top bar")
-	ghost(UDim2.new(1, -95 - NOTCH, 1, -90), Vector2.new(70, 70), true, "Jump")
-	ghost(UDim2.new(0, 40 + NOTCH, 1, -150), Vector2.new(110, 110), true, "Move")
+	ghost(UDim2.new(1, -95 - NOTCH, 1, -90), Vector2.new(70, 70), true, "Jump", true)
+	ghost(UDim2.new(0, 40 + NOTCH, 1, -150), Vector2.new(110, 110), true, "Move", true)
 	ghost(UDim2.new(0, 11, 0.5, -63), Vector2.new(37, 126), true, "")
 end
 

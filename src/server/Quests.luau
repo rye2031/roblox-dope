@@ -154,11 +154,11 @@ function Quests.claim(player: Player, index: any): (boolean, string)
 	local n = reward(p, q.t)
 	local sc = Config.questScrolls(q.t)
 	p.coins += n
-	p.scrolls.Regular += sc
+	p.scrolls.Common = (p.scrolls.Common or 0) + sc
 	Quests.ensure(player)
 	PlayerData.push(player)
 	PlayerData.saveSoon(player)
-	local extra = sc > 0 and string.format(" and %d Regular Egg%s", sc, sc > 1 and "s" or "") or ""
+	local extra = sc > 0 and string.format(" and %d Common Egg%s", sc, sc > 1 and "s" or "") or ""
 	return true, `Quest reward: +{n} coins{extra}`
 end
 

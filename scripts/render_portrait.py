@@ -58,8 +58,9 @@ def main():
             v = xf(n, 0.0)
             ln = math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2) or 1
             N.append((v[0] / ln, v[1] / ln, v[2] / ln))
-    mn = [min(p[i] for p in P) for i in range(3)]
-    mx = [max(p[i] for p in P) for i in range(3)]
+    used = [P[i] for i in set(idx)]  # (a cut stand leaves unused vertices behind)
+    mn = [min(p[i] for p in used) for i in range(3)]
+    mx = [max(p[i] for p in used) for i in range(3)]
     ctr = [(mn[i] + mx[i]) / 2 for i in range(3)]
     span = max(mx[0] - mn[0], mx[1] - mn[1]) * 1.08
     tw, th, tex = M.texture(js, binchunk, 512)

@@ -136,8 +136,10 @@ def main():
     pos = [xf(p, True) for p in pos]
     if nrm:
         nrm = [xf(n, False) for n in nrm]
-    mn = [min(p[i] for p in pos) for i in range(3)]
-    mx = [max(p[i] for p in pos) for i in range(3)]
+    # bounds from the vertices triangles actually use (a cut stand leaves orphans behind)
+    used = [pos[i] for i in set(idx)]
+    mn = [min(p[i] for p in used) for i in range(3)]
+    mx = [max(p[i] for p in used) for i in range(3)]
     ctr = [(mn[i] + mx[i]) / 2 for i in range(3)]
     height = mx[1] - mn[1]
     pos = [tuple((p[i] - ctr[i]) / height for i in range(3)) for p in pos]

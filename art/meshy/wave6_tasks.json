@@ -1,0 +1,8 @@
+[
+  {"name": "quillpip", "kind": "text-to-image", "task_id": "01a22397-8dd6-77ba-836f-b2e7715024ab", "credits": 6, "files": ["art/meshy/concepts/quillpip.png"]},
+  {"name": "mossnail", "kind": "text-to-image", "task_id": "01a22397-9204-7016-a28c-92504c8273ff", "credits": 6, "files": ["art/meshy/concepts/mossnail.png"]},
+  {"name": "bellowhale", "kind": "text-to-image", "task_id": "01a22397-95c3-7605-9b13-3bb9b8d8560e", "credits": 6, "files": ["art/meshy/concepts/bellowhale.png"]},
+  {"name": "quillpip", "kind": "image-to-3d", "task_id": "01a22398-165b-76f1-9660-74daef888f7f", "credits": 30, "files": ["art/meshy/models/quillpip/model.glb", "art/meshy/models/quillpip/thumb.png"]},
+  {"name": "mossnail", "kind": "image-to-3d", "task_id": "01a22398-1d70-766a-8756-aea1f67d64b0", "credits": 30, "files": ["art/meshy/models/mossnail/model.glb", "art/meshy/models/mossnail/thumb.png"]},
+  {"name": "bellowhale", "kind": "image-to-3d", "task_id": "01a22398-2098-73c0-b447-4bbcba17f119", "credits": 30, "files": ["art/meshy/models/bellowhale/model.glb", "art/meshy/models/bellowhale/thumb.png"]}
+]

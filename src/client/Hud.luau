@@ -578,7 +578,8 @@ local tHpText = label(targetCard, { Position = UDim2.fromOffset(10, 19), Size = 
 
 -- (no jump button without touch controls: the cluster moves into that corner)
 local jx = (Controls.touch or Ui.mobile) and 0 or 70
-local atkB, atkImg = iconButton("Attack", UDim2.new(1, -160 + jx, 1, -58), 74, "Blade", nil, C.Coral)
+-- (the basic attack is a neutral slate, the weapon special magenta: neither matches an element)
+local atkB, atkImg = iconButton("Attack", UDim2.new(1, -160 + jx, 1, -58), 74, "Blade", nil, Color3.fromRGB(150, 162, 184))
 local skillB, skillImg, skillShade, skillCd = iconButton("WeaponSkill", UDim2.new(1, -248 + jx, 1, -46), 50, "Spin Slash")
 local dodgeB, _, dodgeShade = iconButton("Dodge", UDim2.new(1, -240 + jx, 1, -118), 44, "Dodge")
 keyBadge(atkB, "Click", UDim2.new(0.5, 0, 0, 2))
@@ -689,6 +690,12 @@ local function onReward(drops, ups)
 		Ui.toast(string.format("🧺 A %s dropped! Warm it at the Shrine", Config.Sealed.Tiers[drops.sealed].Name), "good")
 	elseif drops.scroll then
 		Ui.toast("A Regular Egg dropped! Hatch it at the Shrine 🥚", "good")
+	end
+	-- Common Eggs drop often: a quiet pop over the monster instead of a toast
+	if drops.common then
+		task.delay(0.45, function()
+			UnitView.popText(drops.pos + Vector3.new(0, 8.5, 0), "+" .. drops.common .. " 🐣 Common Egg" .. (drops.common > 1 and "s" or ""), Color3.fromRGB(120, 220, 170))
+		end)
 	end
 	if drops.rune then
 		require(script.Parent.RunesUi).dropped(drops.rune)

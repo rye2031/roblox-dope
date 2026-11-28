@@ -2088,5 +2088,198 @@
     "files": [
       "art/meshy/props/models/egg_regular/model.glb"
     ]
+  },
+  {
+    "name": "quillpip",
+    "kind": "text-to-image",
+    "task_id": "01a22397-8dd6-77ba-836f-b2e7715024ab",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/quillpip.png"
+    ]
+  },
+  {
+    "name": "mossnail",
+    "kind": "text-to-image",
+    "task_id": "01a22397-9204-7016-a28c-92504c8273ff",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/mossnail.png"
+    ]
+  },
+  {
+    "name": "bellowhale",
+    "kind": "text-to-image",
+    "task_id": "01a22397-95c3-7605-9b13-3bb9b8d8560e",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/bellowhale.png"
+    ]
+  },
+  {
+    "name": "quillpip",
+    "kind": "image-to-3d",
+    "task_id": "01a22398-165b-76f1-9660-74daef888f7f",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/quillpip/model.glb",
+      "art/meshy/models/quillpip/thumb.png"
+    ]
+  },
+  {
+    "name": "mossnail",
+    "kind": "image-to-3d",
+    "task_id": "01a22398-1d70-766a-8756-aea1f67d64b0",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/mossnail/model.glb",
+      "art/meshy/models/mossnail/thumb.png"
+    ]
+  },
+  {
+    "name": "bellowhale",
+    "kind": "image-to-3d",
+    "task_id": "01a22398-2098-73c0-b447-4bbcba17f119",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/bellowhale/model.glb",
+      "art/meshy/models/bellowhale/thumb.png"
+    ],
+    "note": "stand cut off with scripts/cut_glb.py at y -0.72 (2026-11-28)"
+  },
+  {
+    "name": "stormkit",
+    "kind": "text-to-image",
+    "task_id": "01a223b1-1a59-7127-b86a-07754e8f5d7e",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/stormkit.png"
+    ]
+  },
+  {
+    "name": "bastiongolem",
+    "kind": "text-to-image",
+    "task_id": "01a223b1-1ffc-7072-8c3b-d70da73b1052",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/bastiongolem.png"
+    ]
+  },
+  {
+    "name": "cannonella",
+    "kind": "text-to-image",
+    "task_id": "01a223b1-2448-7204-a242-60a27fdbefe6",
+    "credits": 6,
+    "files": [
+      "art/meshy/concepts/cannonella.png"
+    ]
+  },
+  {
+    "name": "stormkit",
+    "kind": "image-to-3d",
+    "task_id": "01a223b1-73ee-7442-a826-05ce4b9a74e9",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/stormkit/model.glb",
+      "art/meshy/models/stormkit/thumb.png"
+    ]
+  },
+  {
+    "name": "bastiongolem",
+    "kind": "image-to-3d",
+    "task_id": "01a223b1-799e-751b-8148-129ea910affe",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/bastiongolem/model.glb",
+      "art/meshy/models/bastiongolem/thumb.png"
+    ]
+  },
+  {
+    "name": "cannonella",
+    "kind": "image-to-3d",
+    "task_id": "01a223b1-7e51-72b3-8a6e-0ae69dbacc3c",
+    "credits": 30,
+    "files": [
+      "art/meshy/models/cannonella/model.glb",
+      "art/meshy/models/cannonella/thumb.png"
+    ]
+  },
+  {
+    "name": "bastiongolem",
+    "kind": "roblox-upload",
+    "roblox_model_asset": "75349107327095",
+    "roblox_mesh": "rbxassetid://123448860942085",
+    "roblox_texture": "rbxassetid://137044592809231",
+    "moderation": "Approved",
+    "uploaded": "2026-11-28",
+    "account_user_id": "12039302950",
+    "files": [
+      "art/meshy/models/bastiongolem/model.glb"
+    ]
+  },
+  {
+    "name": "bellowhale",
+    "kind": "roblox-upload",
+    "roblox_model_asset": "110902960525688",
+    "roblox_mesh": "rbxassetid://113843504869778",
+    "roblox_texture": "rbxassetid://129297243051162",
+    "moderation": "Approved",
+    "uploaded": "2026-11-28",
+    "account_user_id": "12039302950",
+    "files": [
+      "art/meshy/models/bellowhale/model.glb"
+    ]
+  },
+  {
+    "name": "cannonella",
+    "kind": "roblox-upload",
+    "roblox_model_asset": "103911839432969",
+    "roblox_mesh": "rbxassetid://95746848131825",
+    "roblox_texture": "rbxassetid://109652769767311",
+    "moderation": "Approved",
+    "uploaded": "2026-11-28",
+    "account_user_id": "12039302950",
+    "files": [
+      "art/meshy/models/cannonella/model.glb"
+    ]
+  },
+  {
+    "name": "mossnail",
+    "kind": "roblox-upload",
+    "roblox_model_asset": "78581323947730",
+    "roblox_mesh": "rbxassetid://120763533781896",
+    "roblox_texture": "rbxassetid://107071006026384",
+    "moderation": "Approved",
+    "uploaded": "2026-11-28",
+    "account_user_id": "12039302950",
+    "files": [
+      "art/meshy/models/mossnail/model.glb"
+    ]
+  },
+  {
+    "name": "quillpip",
+    "kind": "roblox-upload",
+    "roblox_model_asset": "126219597921927",
+    "roblox_mesh": "rbxassetid://118555192748785",
+    "roblox_texture": "rbxassetid://111842853364572",
+    "moderation": "Approved",
+    "uploaded": "2026-11-28",
+    "account_user_id": "12039302950",
+    "files": [
+      "art/meshy/models/quillpip/model.glb"
+    ]
+  },
+  {
+    "name": "stormkit",
+    "kind": "roblox-upload",
+    "roblox_model_asset": "97089636765621",
+    "roblox_mesh": "rbxassetid://138282159639292",
+    "roblox_texture": "rbxassetid://77381162459026",
+    "moderation": "Approved",
+    "uploaded": "2026-11-28",
+    "account_user_id": "12039302950",
+    "files": [
+      "art/meshy/models/stormkit/model.glb"
+    ]
   }
 ]
