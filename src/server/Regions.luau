@@ -41,6 +41,7 @@ local BOSS_RESPAWN = 120
 -- so a mid-level team can't solo it in a minute (owner, 2026-11-27: Lv 11 teams did).
 local WORLD_EVERY, WORLD_LASTS, WORLD_LEVEL, WORLD_HP = 30 * 60, 6 * 60, 28, 36
 local WORLD_POS = Vector3.new(170, 0, -10)
+local TITAN_NOTICE_LEVEL = 18 -- the titan's toast only goes to Tamers with a monster this strong
 
 local bossCamps: { [string]: any } = {}
 local worldCamp: any = nil
@@ -645,7 +646,18 @@ local function spawnWorldBoss()
 	local untilT = os.time() + WORLD_LASTS
 	workspace:SetAttribute("WorldBossUntil", untilT)
 	workspace:SetAttribute("WorldBossName", Monsters.Species[worldCamp.species].Name)
-	remotes.Toast:FireAllClients(`A titan {Monsters.Species[worldCamp.species].Name} appeared at the Titan Field! Team up to beat it`, "alert")
+	-- only Tamers strong enough to help hear about it: a brand-new player shouldn't be drawn to a
+	-- Lv 28 titan next to Haven (2026-11-28, owner)
+	for _, pl in Players:GetPlayers() do
+		local p = PlayerData.get(pl)
+		local best = 0
+		for _, m in (p and p.monsters) or {} do
+			best = math.max(best, m.lv)
+		end
+		if best >= TITAN_NOTICE_LEVEL then
+			remotes.Toast:FireClient(pl, `A titan {Monsters.Species[worldCamp.species].Name} appeared at the Titan Field! Team up to beat it`, "alert")
+		end
+	end
 	task.delay(WORLD_LASTS, function()
 		if worldActive and os.time() >= untilT - 1 then
 			-- Tamers who really fought it (5% of its HP) still get the story step
@@ -868,9 +880,11 @@ function Regions.spawnLegend(region: string?)
 	if not r then
 		return nil
 	end
+	-- the region's ordinary camps only (2026-11-28, owner: no huge monsters in the first map):
+	-- counting the Champion Rift's Lv 44-48 camps made a Meadow Legend Lv 51
 	local camps = {}
 	for _, c in World.Camps do
-		if c.region == region and not c.boss then
+		if c.region == region and not c.boss and not c.champion and not c.dungeon and not c.once then
 			table.insert(camps, c)
 		end
 	end

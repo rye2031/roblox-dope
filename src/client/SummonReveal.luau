@@ -306,7 +306,9 @@ local function monsterCard(parent: Instance, res, w: number, z: number): (Frame,
 	local starRow = new("Frame", { Position = UDim2.new(0, 0, 0, w * 0.98), Size = UDim2.new(1, 0, 0, w * 0.12), BackgroundTransparency = 1, ZIndex = z + 2, Parent = card }, {
 		new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }),
 	})
-	label(card, { Position = UDim2.new(0, 0, 0, w * 1.11), Size = UDim2.new(1, 0, 0, w * 0.09), Text = info.Icon .. " " .. res.el .. "  ·  " .. sp.Role .. (res.new and "  ·  NEW!" or ""), TextSize = math.floor(w * 0.065), TextColor3 = info.Color, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = z + 2 })
+	-- the element big on its own line (2026-11-28, owner: larger), role and NEW! smaller below
+	label(card, { Position = UDim2.new(0, 0, 0, w * 1.095), Size = UDim2.new(1, 0, 0, w * 0.115), RichText = true, Text = string.format('<font size="%d">%s</font> %s', math.floor(w * 0.11), info.Icon, res.el), TextSize = math.floor(w * 0.092), TextColor3 = info.Color, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = z + 2 }, "Title")
+	label(card, { Position = UDim2.new(0, 0, 0, w * 1.205), Size = UDim2.new(1, 0, 0, w * 0.08), Text = sp.Role .. (res.new and "  ·  NEW!" or ""), TextSize = math.floor(w * 0.062), TextColor3 = res.new and info.Color or C.Sub, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = z + 2 })
 	return card, starRow
 end
 

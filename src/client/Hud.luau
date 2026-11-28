@@ -270,6 +270,31 @@ for _, c in mapT:GetChildren() do
 		mapName = c
 	end
 end
+-- The top-left stack, top to bottom: on phones the quest strip (2026-11-28, owner: "quest menu
+-- top left just under the roblox bar"), then the minimap when it's on, then Auto and Ride.
+local function placeStack()
+	local y = 6
+	local tr = hud:FindFirstChild("Journey") :: GuiObject?
+	if Ui.mobile and tr and tr.Visible then
+		y += tr.AbsoluteSize.Y / (Ui.hudScale or 1) + 6
+	end
+	mini.Position = UDim2.fromOffset(8, y)
+	if mapOn then
+		y += MAP_H + 6
+	end
+	hud:SetAttribute("LeftTop", y)
+end
+local function watchTracker(tr: Instance)
+	if tr.Name == "Journey" and tr:IsA("GuiObject") then
+		tr:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeStack)
+		tr:GetPropertyChangedSignal("Visible"):Connect(placeStack)
+		placeStack()
+	end
+end
+for _, c in hud:GetChildren() do
+	watchTracker(c)
+end
+hud.ChildAdded:Connect(watchTracker)
 local function setMap(on: boolean)
 	mapOn = on
 	mini.Visible = on
@@ -277,7 +302,7 @@ local function setMap(on: boolean)
 	if mapName then
 		mapName.Text = on and "Map: on" or "Map: off"
 	end
-	hud:SetAttribute("LeftTop", on and 98 or 6)
+	placeStack()
 end
 mapT.Activated:Connect(function()
 	setMap(not mapOn)

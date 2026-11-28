@@ -1427,10 +1427,12 @@ function Combat.teamSkill(player: Player, i: any)
 		local hrp = hrpOf(player)
 		u.target = hrp and nearestThreat(player, hrp.Position) or nil
 		if not u.target and hrp then
-			-- nearest wild monster within reach
+			-- nearest wild monster within reach (never a boss, titan, Legend or champion: those
+			-- take a deliberate click, so a skill near Haven can't start a fight with the titan)
 			local best, bd = nil, 40
 			for _, w in units do
-				if w.side == "wild" and alive(w) then
+				local big = w.boss or (w.camp and (w.camp.legend or w.camp.champion or w.camp.world))
+				if w.side == "wild" and alive(w) and not big then
 					local d = (w.pos - hrp.Position).Magnitude
 					if d < bd then
 						best, bd = w, d

@@ -93,7 +93,8 @@ local body = Ui.text({ LayoutOrder = 2, Size = UDim2.new(1, 0, 0, 0), AutomaticS
 local function place()
 	local tr = Ui.hud:FindFirstChild("Journey") :: GuiObject?
 	local k = Ui.hudScale or 1
-	local above = (tr and tr.Visible) and tr.AbsoluteSize.Y / k + 6 or 0
+	-- (phones keep the quest strip top left, so the tip sits in the corner itself)
+	local above = (tr and tr.Visible and tr.AnchorPoint.Y == 1) and tr.AbsoluteSize.Y / k + 6 or 0
 	card.Position = UDim2.new(0, 8, 1, -8 - above)
 end
 

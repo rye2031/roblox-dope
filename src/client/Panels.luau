@@ -172,8 +172,10 @@ local function monsterCard(parent: Instance, p, uid: string, order: number, onCl
 	elseif m.el == "Light" or m.el == "Dark" then
 		Ui.stroke(info.Color, 2).Parent = card
 	end
-	Ui.portrait(card, m.sp, m.el, UDim2.new(1, -12, 1, -px(40)), UDim2.fromOffset(6, 6), 13)
-	label(card, { Position = UDim2.new(0, 6, 1, -px(36)), Size = UDim2.new(1, -12, 0, px(16)), Text = info.Icon .. " " .. stars(sp.Stars), TextColor3 = info.Color, TextSize = px(13), TextXAlignment = Enum.TextXAlignment.Center }, "Title")
+	Ui.portrait(card, m.sp, m.el, UDim2.new(1, -12, 1, -px(46)), UDim2.fromOffset(6, 6), 13)
+	-- element + stars (2026-11-28, owner: larger); scaled down only if a 5★ row won't fit
+	local starL = label(card, { Position = UDim2.new(0, 4, 1, -px(42)), Size = UDim2.new(1, -8, 0, px(22)), Text = info.Icon .. " " .. stars(sp.Stars), TextColor3 = info.Color, TextScaled = true, TextXAlignment = Enum.TextXAlignment.Center }, "Title")
+	new("UITextSizeConstraint", { MaxTextSize = px(19), Parent = starL })
 	label(card, { Position = UDim2.new(0, 6, 1, -px(20)), Size = UDim2.new(1, -12, 0, px(16)), Text = "Lv " .. m.lv .. (m.aw and " ✦" or ""), TextSize = px(13), TextXAlignment = Enum.TextXAlignment.Center }, "Bold")
 	if slot then
 		local b = label(card, { Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(px(22), px(22)), Text = tostring(slot), TextColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0, BackgroundColor3 = C.Mint, TextXAlignment = Enum.TextXAlignment.Center, ZIndex = 15 }, "Title")
@@ -218,7 +220,7 @@ renderMonsters = function()
 			local sp = Monsters.Species[m.sp]
 			Ui.portrait(cell, m.sp, m.el, UDim2.fromOffset(px(70), px(70)), UDim2.fromOffset(8, 8), 13)
 			label(cell, { Position = UDim2.fromOffset(px(70) + 16, px(12)), Size = UDim2.new(1, -px(70) - 22, 0, px(20)), Text = sp.Name, TextSize = px(17), TextTruncate = Enum.TextTruncate.AtEnd }, "Title")
-			label(cell, { Position = UDim2.fromOffset(px(70) + 16, px(34)), Size = UDim2.new(1, -px(70) - 22, 0, px(16)), Text = EI[m.el].Icon .. " " .. stars(sp.Stars) .. "  Lv " .. m.lv, TextColor3 = EI[m.el].Color, TextSize = px(14) }, "Bold")
+			label(cell, { Position = UDim2.fromOffset(px(70) + 16, px(34)), Size = UDim2.new(1, -px(70) - 22, 0, px(16)), Text = EI[m.el].Icon .. " " .. stars(sp.Stars) .. "  Lv " .. m.lv, TextColor3 = EI[m.el].Color, TextSize = px(18) }, "Bold")
 			label(cell, { Position = UDim2.fromOffset(px(70) + 16, px(54)), Size = UDim2.new(1, -px(70) - 22, 0, px(16)), Text = "Slot " .. i .. "  ·  " .. ((game:GetService("Players").LocalPlayer:GetAttribute("ActiveSlot") or 1) == i and "active: you use its skills" or "uses its skills on its own"), TextColor3 = C.Sub, TextSize = px(13) }, "Bold")
 			cell.Activated:Connect(function()
 				renderDetail(uid)
@@ -441,7 +443,7 @@ renderDetail = function(uid: string)
 	Ui.portrait(head, m.sp, m.el, UDim2.fromOffset(px(140), px(140)), UDim2.fromOffset(0, 4), 22)
 	local x = px(140) + 16
 	label(head, { Position = UDim2.fromOffset(x, 4), Size = UDim2.new(1, -x - px(110), 0, px(30)), Text = sp.Name, TextSize = px(28), ZIndex = 22 }, "Title")
-	label(head, { Position = UDim2.fromOffset(x, px(36)), Size = UDim2.new(1, -x, 0, px(20)), Text = string.format("%s %s  ·  %s  ·  %s %s", info.Icon, m.el, stars(sp.Stars), sp.Role, sp.Range == "ranged" and "(ranged)" or "(melee)"), TextColor3 = info.Color, TextSize = px(16), ZIndex = 22 }, "Bold")
+	label(head, { Position = UDim2.fromOffset(x, px(35)), Size = UDim2.new(1, -x, 0, px(24)), Text = string.format("%s %s  ·  %s  ·  %s %s", info.Icon, m.el, stars(sp.Stars), sp.Role, sp.Range == "ranged" and "(ranged)" or "(melee)"), TextColor3 = info.Color, TextSize = px(19), ZIndex = 22 }, "Bold")
 	local cap = m.aw and T.MaxLevel or T.AwakenLevel
 	local need = T.XpToNext(m.lv)
 	label(head, { Position = UDim2.fromOffset(x, px(60)), Size = UDim2.new(1, -x, 0, px(20)), Text = string.format("Level %d / %d%s", m.lv, cap, m.aw and "  ✦ Evolved" or ""), TextSize = px(17), ZIndex = 22 }, "Title")
@@ -918,7 +920,12 @@ end
 local indexPanel = Ui.panels.Index
 local prevCard = Ui.card({ Name = "Preview", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.new(1, -40, 1, -40), Visible = false, ZIndex = 40, Parent = indexPanel, Shadow = false }, 20)
 Ui.stroke(C.Mint, 3).Parent = prevCard
-local prevBody = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 41, Parent = prevCard })
+-- scrolls (2026-11-28, owner: the skills ran off the bottom on phones); Back stays put above it
+local prevBody = new("ScrollingFrame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(), ScrollBarThickness = 4, ScrollingDirection = Enum.ScrollingDirection.Y, ZIndex = 41, Parent = prevCard })
+local prevBack = pill(prevCard, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(px(96), px(34)), Text = "← Back", TextColor3 = C.Ink, ZIndex = 44 }, C.Soft)
+prevBack.Activated:Connect(function()
+	prevCard.Visible = false
+end)
 local prevSp: string? = nil
 local prevEl = "Fire"
 
@@ -932,10 +939,6 @@ local function renderPreview()
 	local sp = Monsters.Species[id]
 	local info = EI[prevEl]
 	local found = p.index[id .. ":" .. prevEl] == true
-	local back = pill(prevBody, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(px(96), px(34)), Text = "← Back", TextColor3 = C.Ink, ZIndex = 43 }, C.Soft)
-	back.Activated:Connect(function()
-		prevCard.Visible = false
-	end)
 	Ui.portrait(prevBody, id, prevEl, UDim2.fromOffset(px(170), px(170)), UDim2.fromOffset(18, 18), 42)
 	local x = px(170) + 34
 	label(prevBody, { Position = UDim2.fromOffset(x, 18), Size = UDim2.new(1, -x - px(120), 0, px(30)), Text = sp.Name, TextSize = px(28), ZIndex = 42 }, "Title")
@@ -995,6 +998,7 @@ local function renderPreview()
 		label(row, { Position = UDim2.fromOffset(ix, px(6)), Size = UDim2.new(1, -ix - 12, 0, px(20)), Text = string.format("%s  ·  %s  ·  %ss", s.Name, tags[i], tostring(s.Cooldown)), TextSize = px(16), ZIndex = 43 }, "Title")
 		label(row, { Position = UDim2.fromOffset(ix, px(28)), Size = UDim2.new(1, -ix - 12, 0, px(24)), Text = s.Desc or "", TextColor3 = C.Sub, TextSize = px(13), TextWrapped = true, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 43 }, "Bold")
 	end
+	prevBody.CanvasSize = UDim2.fromOffset(0, yy + px(66) + #kit * px(62) + 18)
 end
 
 Panels.preview = function(id: string, el: string?)
@@ -1010,6 +1014,7 @@ Panels.preview = function(id: string, el: string?)
 		end
 	end
 	prevCard.Visible = true
+	prevBody.CanvasPosition = Vector2.zero
 	renderPreview()
 end
 indexPanel:GetPropertyChangedSignal("Visible"):Connect(function()

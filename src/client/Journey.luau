@@ -36,7 +36,8 @@ end
 -- (HUD points, bottom left: a see-through strip over the world, see Hud.luau. Not Active, so a
 -- thumb on the joystick zone under it still moves you; it grows upward for long steps. Tips sit
 -- just above it.)
-local tracker = new("Frame", { Name = "Journey", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 8, 1, -8), Size = UDim2.fromOffset(236, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = Color3.fromRGB(16, 20, 30), BackgroundTransparency = 0.45, ZIndex = 3, Parent = Ui.hud }, {
+-- (phones: top left, just under Roblox's bar, above the minimap and Auto/Ride (Hud.luau))
+local tracker = new("Frame", { Name = "Journey", AnchorPoint = Ui.mobile and Vector2.zero or Vector2.new(0, 1), Position = Ui.mobile and UDim2.fromOffset(8, 6) or UDim2.new(0, 8, 1, -8), Size = UDim2.fromOffset(236, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = Color3.fromRGB(16, 20, 30), BackgroundTransparency = 0.45, ZIndex = 3, Parent = Ui.hud }, {
 	new("UICorner", { CornerRadius = UDim.new(0, 10) }),
 	new("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5) }),
 	new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 1) }),
